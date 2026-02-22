@@ -1,0 +1,16 @@
+variable "rgmap" {}
+variable "vnetmap" {}
+variable "subnetmap" {}
+variable "publicipmap" {}
+variable "storageaccountmap" {}
+variable "vmmap" {}
+variable "keyvaultmap" {}
+variable "bastionmap" {}
+variable "loganalyticsworkspacemap" {}
+variable "subnetnsgassociation" {}
+variable "nsgmap" {}
+variable "nsgrulesmap" {}
+variable "lbmap" {}
+variable "lbbackendpoolassociation" {}
+variable "appgwmap" {}
+variable "trafficmanagermap" {}

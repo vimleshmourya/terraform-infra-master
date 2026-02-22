@@ -1,0 +1,28 @@
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: TerraformInstaller@1
+  inputs:
+    terraformVersion: 'latest'
+- task: TerraformTask@5
+  inputs:
+    provider: 'azurerm'
+    command: 'init'
+    backendServiceArm: 'Azure subscription 1(b1399a26-1031-4b82-ade8-1389b5d8212a)'
+    backendAzureRmResourceGroupName: 'tfbackend'
+    backendAzureRmStorageAccountName: 'tfbackendstr01bhdfg'
+    backendAzureRmContainerName: 'tfstate'
+    backendAzureRmKey: 'micro-todo.terraform.tfstate'
+- task: TerraformTask@5
+  inputs:
+    provider: 'azurerm'
+    command: 'plan'
+    environmentServiceNameAzureRM: 'Azure subscription 1(b1399a26-1031-4b82-ade8-1389b5d8212a)'
+- task: TerraformTask@5
+  inputs:
+    provider: 'azurerm'
+    command: 'apply'
+    environmentServiceNameAzureRM: 'Azure subscription 1(b1399a26-1031-4b82-ade8-1389b5d8212a)'
